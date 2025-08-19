@@ -1,0 +1,60 @@
+﻿@using BasicMvcDemo.ViewModels
+@model CustomerOrderViewModel
+
+@{
+    ViewData["Title"] = "Müşteri ve Siparişler";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<section>
+    <h2>Müşteri Bilgileri</h2>
+    <ul>
+        <li><strong>ID:</strong> @Model.Customer.Id</li>
+        <li><strong>Ad:</strong> @Model.Customer.FirstName</li>
+        <li><strong>Soyad:</strong> @Model.Customer.LastName</li>
+        <li><strong>E-posta:</strong> @Model.Customer.Email</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Siparişler</h2>
+    @if (Model.Orders is { Count: > 0 })
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Sipariş ID</th>
+                    <th>Ürün</th>
+                    <th>Fiyat</th>
+                    <th>Miktar</th>
+                    <th>Ara Toplam</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td>@o.Id</td>
+                        <td>@o.ProductName</td>
+                        <td>@o.Price.ToString("C")</td>
+                        <td>@o.Quantity</td>
+                        <td>@(o.Price* o.Quantity).ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align:right"><strong>Genel Toplam:</strong></td>
+                    <td>
+                        @Model.Orders.Sum(x => x.Price * x.Quantity).ToString("C")
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <p>Hiç sipariş bulunamadı.</p>
+    }
+</section>
